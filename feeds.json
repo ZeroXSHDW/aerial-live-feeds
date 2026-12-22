@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "feeds": [
+    {
+      "name": "Global Cyber Threat Map (24/7 Live)",
+      "url": "https://www.youtube.com/watch?v=IUp9myU888w",
+      "category": "cybersecurity",
+      "description": "Real-time global cyber threat intelligence visualization"
+    },
+    {
+      "name": "Dark Hacker Terminal — Cyberpunk (24/7)",
+      "url": "https://www.youtube.com/watch?v=fy2LtxV16Bs",
+      "category": "cybersecurity",
+      "description": "Dark terminal & cyberpunk coding ambient stream"
+    },
+    {
+      "name": "Terminal 1987 — Synthwave Dev (24/7)",
+      "url": "https://www.youtube.com/watch?v=gopYmb38DgM",
+      "category": "cybersecurity",
+      "description": "Retro terminal & developer synthwave stream"
+    },
+    {
+      "name": "Lofi Girl — Synthwave Radio (24/7)",
+      "url": "https://www.youtube.com/watch?v=4xDzrJKXOOY",
+      "category": "cybersecurity",
+      "description": "Neon retro-computing room with 24/7 synthwave"
+    },
+    {
+      "name": "Nightride FM — ChillSynth Outrun (24/7)",
+      "url": "https://www.youtube.com/watch?v=UedTcufyrHc",
+      "category": "cybersecurity",
+      "description": "80s cyber-grid outrun driving visuals & chill synthwave"
+    },
+    {
+      "name": "Nightride FM — Synthwave Radio (24/7)",
+      "url": "https://www.youtube.com/watch?v=UjlMEqTu2KI",
+      "category": "cybersecurity",
+      "description": "Main Nightride FM 24/7 synthwave station"
+    },
+    {
+      "name": "Cyberpunk 2077 Radio 24/7 (NightmareOwl)",
+      "url": "https://www.youtube.com/watch?v=YgU261Zlkco",
+      "category": "cybersecurity",
+      "description": "Futuristic cyberpunk cityscapes & midtempo electronic"
+    },
+    {
+      "name": "AI DJ Radio — Quantum-Powered (24/7)",
+      "url": "https://www.youtube.com/watch?v=MPTBXm5Qhxk",
+      "category": "cybersecurity",
+      "description": "Continuous AI-curated electronic & sci-fi visuals"
+    },
+    {
+      "name": "Dark Ambient Radio — 432Hz Deep Focus (24/7)",
+      "url": "https://www.youtube.com/watch?v=Gq9k64DDRCc",
+      "category": "cybersecurity",
+      "description": "Minimal dark ambient soundscape for deep work"
+    },
+    {
+      "name": "Lofi Girl — Beats to Relax/Study (24/7)",
+      "url": "https://www.youtube.com/watch?v=rFZHOHl-L8A",
+      "category": "cybersecurity",
+      "description": "Classic lo-fi study & coding desk stream"
+    },
+    {
+      "name": "SpaceX Starbase Live — Boca Chica (24/7)",
+      "url": "https://www.youtube.com/watch?v=mhJRzQsLZGg",
+      "category": "cybersecurity",
+      "description": "24/7 Starship & Super Heavy launchpad cam (NASASpaceflight)"
+    },
+    {
+      "name": "ISS 4K Earth Live (Sen)",
+      "url": "https://www.youtube.com/watch?v=fO9e9jnhYK8",
+      "category": "both",
+      "description": "4K Earth from the International Space Station"
+    },
+    {
+      "name": "NASA Official ISS Earth Views (24/7)",
+      "url": "https://www.youtube.com/watch?v=1NnJYU17ulc",
+      "category": "relaxation",
+      "description": "Official NASA HD live views of Earth from orbit"
+    },
+    {
+      "name": "Cozy Fireplace 4K — No Ads (24/7)",
+      "url": "https://www.youtube.com/watch?v=aeN0kuZ3bn0",
+      "category": "relaxation",
+      "description": "Real crackling wood fire in 4K Ultra HD"
+    },
+    {
+      "name": "Tokyo Bay 4K Live Cam + Jazz (24/7)",
+      "url": "https://www.youtube.com/watch?v=_k-5U7IeK8g",
+      "category": "relaxation",
+      "description": "Live 4K Tokyo skyline & bay with soft jazz/lofi"
+    },
+    {
+      "name": "Peaceful 4K Aquarium Reef (24/7)",
+      "url": "https://www.youtube.com/watch?v=nd_ildQK6wc",
+      "category": "relaxation",
+      "description": "4K coral reef & tropical marine life"
+    },
+    {
+      "name": "Mount Everest & Himalayas 4K Live (24/7)",
+      "url": "https://www.youtube.com/watch?v=qpI4A3nlfhQ",
+      "category": "relaxation",
+      "description": "Live 4K Himalayan peaks from Nepal"
+    },
+    {
+      "name": "Seychelles Ocean Sunset 4K — No Ads (24/7)",
+      "url": "https://www.youtube.com/watch?v=xA7txncoo6o",
+      "category": "relaxation",
+      "description": "Live 4K tropical beach waves on Félicité Island"
+    },
+    {
+      "name": "BBC Earth — 4K Nature & Wildlife (24/7)",
+      "url": "https://www.youtube.com/watch?v=Ws_JnyBcccQ",
+      "category": "relaxation",
+      "description": "24/7 4K nature and wildlife around the world"
+    },
+    {
+      "name": "Namibia Desert Wildlife Cam (24/7 Live)",
+      "url": "https://www.youtube.com/watch?v=ydYDqZQpim8",
+      "category": "relaxation",
+      "description": "Live desert watering hole camera in the Namib Desert"
+    },
+    {
+      "name": "Venice Beach Los Angeles Live Cam (24/7)",
+      "url": "https://www.youtube.com/watch?v=EO_1LWqsCNE",
+      "category": "relaxation",
+      "description": "Live California coastal boardwalk & ocean horizon"
+    },
+    {
+      "name": "Big Bear Bald Eagle Nest Cam (24/7 Live)",
+      "url": "https://www.youtube.com/watch?v=y-kJZZvi8Gg",
+      "category": "relaxation",
+      "description": "Live mountain pine forest & bald eagle nest cam"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Sync curated 24/7 YouTube live feeds and playlists into Aerial.app (macOS)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+
+AERIAL_ROOT = pathlib.Path("/Users/Shared/Aerial")
+LIVE_ENTRIES_PATH = AERIAL_ROOT / "Sources" / "Live Feeds" / "entries.json"
+PLAYLISTS_DIR = AERIAL_ROOT / "Playlists"
+PLAYLIST_INDEX_PATH = PLAYLISTS_DIR / "_index.json"
+SCREENSAVER_JSON_PATH = AERIAL_ROOT / "screensaver.json"
+
+YTDLP_FORMAT = "best[protocol^=m3u8]/bestvideo*[protocol^=m3u8]/best/bestvideo*"
+
+
+def run(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(cmd, text=True, capture_output=True, check=check)
+
+
+def check_prereqs() -> None:
+    if not pathlib.Path("/Applications/Aerial.app").exists():
+        sys.exit("Error: /Applications/Aerial.app not found.")
+    for tool in ("yt-dlp", "ffmpeg"):
+        if not shutil.which(tool):
+            sys.exit(f"Error: '{tool}' not found in PATH. Install with: brew install {tool}")
+
+
+def verify_feed_live(url: str) -> bool:
+    res = subprocess.run(
+        ["yt-dlp", "-f", YTDLP_FORMAT, "--get-url", url],
+        text=True,
+        capture_output=True,
+        timeout=25,
+    )
+    return res.returncode == 0 and "http" in res.stdout
+
+
+def load_existing_feed_names() -> dict[str, str]:
+    if not LIVE_ENTRIES_PATH.exists():
+        return {}
+    data = json.loads(LIVE_ENTRIES_PATH.read_text())
+    return {
+        a.get("accessibilityLabel", ""): a.get("id", "")
+        for a in data.get("assets", [])
+        if a.get("accessibilityLabel") and a.get("id")
+    }
+
+
+def add_feeds_via_aerial_ui(feeds_to_add: list[dict[str, str]]) -> None:
+    if not feeds_to_add:
+        return
+
+    apple_items = ", ".join(
+        f'{{"{f["name"].replace(chr(34), chr(92) + chr(34))}", "{f["url"]}"}}'
+        for f in feeds_to_add
+    )
+    script = f'''
+set feeds to {{{apple_items}}}
+tell application "Aerial" to activate
+delay 0.4
+tell application "System Events" to tell process "Aerial"
+  if (name of every window) does not contain "Video Library" then
+    click menu item "Video Library" of menu "Window" of menu bar 1
+  end if
+  repeat 12 times
+    if (name of every window) contains "Video Library" then exit repeat
+    delay 0.3
+  end repeat
+  set w to window "Video Library"
+
+  -- Navigate to Live Feeds tab via sidebar ("BROWSE" -> 3rd AXButton)
+  set sb to scroll area 1 of group 1 of splitter group 1 of group 1 of w
+  set sbElems to entire contents of sb
+  set browseIdx to 0
+  repeat with i from 1 to count of sbElems
+    set e to item i of sbElems
+    if role of e is "AXStaticText" then
+      try
+        if (value of e as string) is "BROWSE" then
+          set browseIdx to i
+          exit repeat
+        end if
+      end try
+    end if
+  end repeat
+  if browseIdx > 0 then
+    set btnCount to 0
+    repeat with i from (browseIdx + 1) to (browseIdx + 10)
+      if i > count of sbElems then exit repeat
+      set e to item i of sbElems
+      if role of e is "AXButton" then
+        set btnCount to btnCount + 1
+        if btnCount is 3 then
+          click e
+          delay 0.5
+          exit repeat
+        end if
+      end if
+    end repeat
+  end if
+
+  repeat with f in feeds
+    set feedName to item 1 of f
+    set feedURL to item 2 of f
+    set w to window "Video Library"
+    set det to group 2 of splitter group 1 of group 1 of w
+    set elems to entire contents of det
+    set headerIdx to 0
+    repeat with i from 1 to count of elems
+      if i > 20 then exit repeat
+      set e to item i of elems
+      if role of e is "AXStaticText" then
+        try
+          if (value of e as string) starts with "Add live streams from" then
+            set headerIdx to i
+            exit repeat
+          end if
+        end try
+      end if
+    end repeat
+    repeat with i from (headerIdx + 1) to (headerIdx + 5)
+      if role of (item i of elems) is "AXButton" then
+        click item i of elems
+        delay 0.35
+        if (count of sheets of w) > 0 then exit repeat
+      end if
+    end repeat
+    set s to sheet 1 of w
+    set selems to entire contents of s
+    set focused of item 4 of selems to true
+    set value of item 4 of selems to feedName
+    set focused of item 6 of selems to true
+    set value of item 6 of selems to feedURL
+    delay 0.15
+    click item 17 of selems
+    delay 0.4
+  end repeat
+end tell
+'''
+    res = run(["osascript", "-e", script], check=False)
+    if res.returncode != 0:
+        sys.exit(
+            "Error driving Aerial.app UI via osascript.\n"
+            "Make sure Aerial's Video Library is open on the 'Live Feeds' tab and "
+            "Accessibility permission is granted to your terminal.\n"
+            f"Details: {res.stderr.strip()}"
+        )
+
+
+def ensure_playlists(feeds: list[dict[str, str]], by_name: dict[str, str]) -> None:
+    PLAYLISTS_DIR.mkdir(parents=True, exist_ok=True)
+    if PLAYLIST_INDEX_PATH.exists():
+        idx = json.loads(PLAYLIST_INDEX_PATH.read_text())
+    else:
+        idx = {"version": 1, "playlists": []}
+
+    existing_by_name = {p["name"]: p for p in idx.get("playlists", [])}
+    cf_now = time.time() - 978307200.0
+
+    cyber_ids = [
+        by_name[f["name"]]
+        for f in feeds
+        if f["category"] in ("cybersecurity", "both") and f["name"] in by_name
+    ]
+    relax_ids = [
+        by_name[f["name"]]
+        for f in feeds
+        if f["category"] in ("relaxation", "both") and f["name"] in by_name
+    ]
+    all_ids = [by_name[f["name"]] for f in feeds if f["name"] in by_name]
+
+    targets = [
+        ("Cybersecurity & Focus (Live)", cyber_ids),
+        ("Relaxation & 4K Nature (Live)", relax_ids),
+        ("All Live Feeds (24/7)", all_ids),
+    ]
+
+    for pname, vids in targets:
+        if pname in existing_by_name:
+            meta = existing_by_name[pname]
+            pid = meta["id"]
+        else:
+            pid = str(uuid.uuid4()).upper()
+            meta = {"id": pid, "name": pname, "order": len(idx["playlists"]), "entryCount": 0}
+            idx["playlists"].append(meta)
+            existing_by_name[pname] = meta
+
+        pfile = PLAYLISTS_DIR / f"{pid}.json"
+        if pfile.exists():
+            pdata = json.loads(pfile.read_text())
+        else:
+            pdata = {"id": pid, "name": pname, "createdAt": cf_now, "cycleMode": 0, "entries": []}
+
+        pdata["entries"] = [{"id": str(uuid.uuid4()).upper(), "videoId": vid} for vid in vids]
+        pfile.write_text(json.dumps(pdata, indent=2))
+        meta["entryCount"] = len(vids)
+        print(f"Playlist '{pname}': {len(vids)} feeds")
+
+    PLAYLIST_INDEX_PATH.write_text(json.dumps(idx, indent=2))
+
+
+def configure_screensaver() -> None:
+    if not SCREENSAVER_JSON_PATH.exists():
+        return
+    ss = json.loads(SCREENSAVER_JSON_PATH.read_text())
+    ss.setdefault("videos", {})["saverAdvanceAtLaunch"] = True
+    ss["videos"].setdefault("sourcesEnabled", {})["Live Feeds"] = True
+    SCREENSAVER_JSON_PATH.write_text(json.dumps(ss, indent=2))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Sync 24/7 YouTube live feeds into Aerial.app")
+    parser.add_argument("--feeds", default=str(pathlib.Path(__file__).with_name("feeds.json")))
+    parser.add_argument("--category", choices=["all", "cybersecurity", "relaxation"], default="all")
+    parser.add_argument("--verify", action="store_true", help="Verify each feed resolves via yt-dlp before adding")
+    parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying Aerial.app")
+    parser.add_argument("--no-restart", action="store_true", help="Do not restart Aerial.app after updating playlists")
+    args = parser.parse_args()
+
+    check_prereqs()
+
+    feeds_cfg = json.loads(pathlib.Path(args.feeds).read_text())["feeds"]
+    if args.category != "all":
+        selected = [f for f in feeds_cfg if f["category"] in (args.category, "both")]
+    else:
+        selected = feeds_cfg
+
+    existing = load_existing_feed_names()
+    missing = [f for f in selected if f["name"] not in existing]
+
+    print(f"Selected feeds: {len(selected)} | Already in Aerial: {len(selected) - len(missing)} | To add: {len(missing)}")
+
+    if args.verify:
+        verified = []
+        for f in missing:
+            ok = verify_feed_live(f["url"])
+            print(f"  [{'LIVE' if ok else 'SKIP'}] {f['name']}")
+            if ok:
+                verified.append(f)
+        missing = verified
+
+    if args.dry_run:
+        for f in missing:
+            print(f"  [DRY-RUN] Would add: {f['name']} -> {f['url']}")
+        return
+
+    if missing:
+        print(f"Adding {len(missing)} feed(s) to Aerial.app...")
+        add_feeds_via_aerial_ui(missing)
+        print("Waiting for Aerial.app to resolve streams via yt-dlp...")
+        time.sleep(3)
+
+    by_name = load_existing_feed_names()
+    ensure_playlists(selected, by_name)
+    configure_screensaver()
+
+    if not args.no_restart:
+        subprocess.run(["osascript", "-e", 'quit app "Aerial"'], check=False)
+        time.sleep(1.5)
+        subprocess.run(["open", "-a", "Aerial"], check=False)
+        print("Aerial.app restarted.")
+
+
+if __name__ == "__main__":
+    main()
