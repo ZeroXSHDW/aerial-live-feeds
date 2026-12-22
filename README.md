@@ -6,7 +6,7 @@ Automatically adds live feeds to Aerial's **Live Feeds** source, lets Aerial res
 
 1. **`Cybersecurity & Focus (Live)`** — Global cyber threat map, dark hacker terminals, synthwave/cyberpunk dev radios, SpaceX Starbase, and ISS 4K Earth.
 2. **`Relaxation & 4K Nature (Live)`** — 4K Earth from the ISS (Sen & NASA), crackling 4K fireplace, Tokyo Bay 4K + jazz, coral reef aquarium, Himalayas, Seychelles ocean sunset, BBC Earth, Namibia desert wildlife cam, Venice Beach, and Big Bear eagle nest.
-3. **`All Live Feeds (24/7)`** — All 30 live streams in one 100%-live rotation.
+3. **`All Live Feeds (24/7)`** — All 40 live streams in one 100%-live rotation.
 
 ## Prerequisites
 
@@ -72,6 +72,16 @@ python3 sync_aerial_feeds.py --verify
 | Relaxation | Forest Thunderstorm & Rain (24/7) | https://www.youtube.com/watch?v=lF2Y2DgeL6o |
 | Relaxation | Lake Zurich & Swiss Alps Webcam (24/7) | https://www.youtube.com/watch?v=H0ni4uGyzto |
 | Relaxation | Wildlife in the Forest — Live (24/7) | https://www.youtube.com/watch?v=F0GOOP82094 |
+| Cybersecurity | Electric Horizon — Techno for Coding (24/7) | https://www.youtube.com/watch?v=7IMFZwPiEr4 |
+| Cybersecurity | LAX Runways 24L/24R Live + ATC (24/7) | https://www.youtube.com/watch?v=n4I0d44oBEs |
+| Both | Deep Space Sleep Radio — Cosmic (24/7) | https://www.youtube.com/watch?v=_TI9M4BcT5E |
+| Both | Deep Space Voyage — Ambient (24/7) | https://www.youtube.com/watch?v=MLjP00bGcLg |
+| Relaxation | Rainy Jazz & Bossa Nova Radio (24/7) | https://www.youtube.com/watch?v=DSGyEsJ17cI |
+| Relaxation | Relaxing Jazz Piano Radio (24/7) | https://www.youtube.com/watch?v=Dx5qFachd3A |
+| Relaxation | Calm Cafe Jazz — Winter Coffee Shop (24/7) | https://www.youtube.com/watch?v=LTFEmIIOvNQ |
+| Relaxation | Japan Live Cameras + Smooth Jazz (24/7) | https://www.youtube.com/watch?v=jL6x2Bfqdak |
+| Relaxation | Japan Now — 24/7 Live Cameras | https://www.youtube.com/watch?v=jLm26eRhrWg |
+| Relaxation | Seychelles Wild Beach & Waves 4K (24/7) | https://www.youtube.com/watch?v=Thtj8Ht7Z_c |
 
 ## License
 
