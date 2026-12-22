@@ -6,490 +6,560 @@
       "url": "https://www.youtube.com/watch?v=IUp9myU888w",
       "category": "cybersecurity",
       "description": "Real-time global cyber threat intelligence visualization",
-      "era": "Future / Cyber"
+      "era": "Future / Cyber",
+      "timeOfDay": "day"
     },
     {
       "name": "Dark Hacker Terminal \u2014 Cyberpunk (24/7)",
       "url": "https://www.youtube.com/watch?v=fy2LtxV16Bs",
       "category": "cybersecurity",
       "description": "Dark terminal & cyberpunk coding ambient stream",
-      "era": "Future / Cyber"
+      "era": "Future / Cyber",
+      "timeOfDay": "night"
     },
     {
       "name": "Terminal 1987 \u2014 Synthwave Dev (24/7)",
       "url": "https://www.youtube.com/watch?v=gopYmb38DgM",
       "category": "cybersecurity",
       "description": "Retro terminal & developer synthwave stream",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "night"
     },
     {
       "name": "Lofi Girl \u2014 Synthwave Radio (24/7)",
       "url": "https://www.youtube.com/watch?v=4xDzrJKXOOY",
       "category": "cybersecurity",
       "description": "Neon retro-computing room with 24/7 synthwave",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "night"
     },
     {
       "name": "Nightride FM \u2014 ChillSynth Outrun (24/7)",
       "url": "https://www.youtube.com/watch?v=UedTcufyrHc",
       "category": "cybersecurity",
       "description": "80s cyber-grid outrun driving visuals & chill synthwave",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "night"
     },
     {
       "name": "Nightride FM \u2014 Synthwave Radio (24/7)",
       "url": "https://www.youtube.com/watch?v=UjlMEqTu2KI",
       "category": "cybersecurity",
       "description": "Main Nightride FM 24/7 synthwave station",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "night"
     },
     {
       "name": "Cyberpunk 2077 Radio 24/7 (NightmareOwl)",
       "url": "https://www.youtube.com/watch?v=YgU261Zlkco",
       "category": "cybersecurity",
       "description": "Futuristic cyberpunk cityscapes & midtempo electronic",
-      "era": "Future / Cyber"
+      "era": "Future / Cyber",
+      "timeOfDay": "night"
     },
     {
       "name": "AI DJ Radio \u2014 Quantum-Powered (24/7)",
       "url": "https://www.youtube.com/watch?v=MPTBXm5Qhxk",
       "category": "cybersecurity",
       "description": "Continuous AI-curated electronic & sci-fi visuals",
-      "era": "Future / Cyber"
+      "era": "Future / Cyber",
+      "timeOfDay": "night"
     },
     {
       "name": "Dark Ambient Radio \u2014 432Hz Deep Focus (24/7)",
       "url": "https://www.youtube.com/watch?v=Gq9k64DDRCc",
       "category": "cybersecurity",
       "description": "Minimal dark ambient soundscape for deep work",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "night"
     },
     {
       "name": "Lofi Girl \u2014 Beats to Relax/Study (24/7)",
       "url": "https://www.youtube.com/watch?v=rFZHOHl-L8A",
       "category": "cybersecurity",
       "description": "Classic lo-fi study & coding desk stream",
-      "era": "Modern (PST)"
+      "era": "Modern (PST)",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "SpaceX Starbase Live \u2014 Boca Chica (24/7)",
       "url": "https://www.youtube.com/watch?v=mhJRzQsLZGg",
       "category": "cybersecurity",
       "description": "24/7 Starship & Super Heavy launchpad cam (NASASpaceflight)",
-      "era": "Space / Orbital"
+      "era": "Space / Orbital",
+      "timeOfDay": "day"
     },
     {
       "name": "ISS 4K Earth Live (Sen)",
       "url": "https://www.youtube.com/watch?v=fO9e9jnhYK8",
       "category": "both",
       "description": "4K Earth from the International Space Station",
-      "era": "Space / Orbital"
+      "era": "Space / Orbital",
+      "timeOfDay": "day"
     },
     {
       "name": "NASA Official ISS Earth Views (24/7)",
       "url": "https://www.youtube.com/watch?v=1NnJYU17ulc",
       "category": "relaxation",
       "description": "Official NASA HD live views of Earth from orbit",
-      "era": "Space / Orbital"
+      "era": "Space / Orbital",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Cozy Fireplace 4K \u2014 No Ads (24/7)",
       "url": "https://www.youtube.com/watch?v=aeN0kuZ3bn0",
       "category": "relaxation",
       "description": "Real crackling wood fire in 4K Ultra HD",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "night"
     },
     {
       "name": "Tokyo Bay 4K Live Cam + Jazz (24/7)",
       "url": "https://www.youtube.com/watch?v=_k-5U7IeK8g",
       "category": "relaxation",
       "description": "Live 4K Tokyo skyline & bay with soft jazz/lofi",
-      "era": "1950s\u201360s Lounge"
+      "era": "1950s\u201360s Lounge",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Peaceful 4K Aquarium Reef (24/7)",
       "url": "https://www.youtube.com/watch?v=nd_ildQK6wc",
       "category": "relaxation",
       "description": "4K coral reef & tropical marine life",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "day"
     },
     {
       "name": "Mount Everest & Himalayas 4K Live (24/7)",
       "url": "https://www.youtube.com/watch?v=qpI4A3nlfhQ",
       "category": "relaxation",
       "description": "Live 4K Himalayan peaks from Nepal",
-      "era": "Modern (NPT)"
+      "era": "Modern (NPT)",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Seychelles Ocean Sunset 4K \u2014 No Ads (24/7)",
       "url": "https://www.youtube.com/watch?v=xA7txncoo6o",
       "category": "relaxation",
       "description": "Live 4K tropical beach waves on F\u00e9licit\u00e9 Island",
-      "era": "Modern (SCT)"
+      "era": "Modern (SCT)",
+      "timeOfDay": "sunset"
     },
     {
       "name": "BBC Earth \u2014 4K Nature & Wildlife (24/7)",
       "url": "https://www.youtube.com/watch?v=Ws_JnyBcccQ",
       "category": "relaxation",
       "description": "24/7 4K nature and wildlife around the world",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "day"
     },
     {
       "name": "Namibia Desert Wildlife Cam (24/7 Live)",
       "url": "https://www.youtube.com/watch?v=ydYDqZQpim8",
       "category": "relaxation",
       "description": "Live desert watering hole camera in the Namib Desert",
-      "era": "Modern (CAT)"
+      "era": "Modern (CAT)",
+      "timeOfDay": "day"
     },
     {
       "name": "Venice Beach Los Angeles Live Cam (24/7)",
       "url": "https://www.youtube.com/watch?v=EO_1LWqsCNE",
       "category": "relaxation",
       "description": "Live California coastal boardwalk & ocean horizon",
-      "era": "Modern (PST)"
+      "era": "Modern (PST)",
+      "timeOfDay": "day"
     },
     {
       "name": "Big Bear Bald Eagle Nest Cam (24/7 Live)",
       "url": "https://www.youtube.com/watch?v=y-kJZZvi8Gg",
       "category": "relaxation",
       "description": "Live mountain pine forest & bald eagle nest cam",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "day"
     },
     {
       "name": "NeonSystem \u2014 Cyberpunk Synthwave (24/7)",
       "url": "https://www.youtube.com/watch?v=PpEJ-O_EvaQ",
       "category": "cybersecurity",
       "description": "Cyberpunk synthwave radio for coding & night drives",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "night"
     },
     {
       "name": "Neoncore FM \u2014 Cyberpunk Coding (24/7)",
       "url": "https://www.youtube.com/watch?v=mQahxfypquE",
       "category": "cybersecurity",
       "description": "24/7 cyberpunk radio for coding, study & chill",
-      "era": "Future / Cyber"
+      "era": "Future / Cyber",
+      "timeOfDay": "night"
     },
     {
       "name": "PURPLEMALL \u2014 Vaporwave Radio (24/7)",
       "url": "https://www.youtube.com/watch?v=ZFHPkxq3_Fc",
       "category": "cybersecurity",
       "description": "Retro mallsoft & vaporwave 24/7 live stream",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "sunset"
     },
     {
       "name": "4K Space Ambient Cosmic Live (24/7)",
       "url": "https://www.youtube.com/watch?v=JKYmXKQ0fXw",
       "category": "both",
       "description": "4K UHD deep space cosmic visuals & ambient soundscape",
-      "era": "Space / Orbital"
+      "era": "Space / Orbital",
+      "timeOfDay": "night"
     },
     {
       "name": "Forest Cabin Rain at Night \u2014 No Ads (24/7)",
       "url": "https://www.youtube.com/watch?v=3vXaJ3J1IDQ",
       "category": "relaxation",
       "description": "Soft forest cabin rain at night for deep relaxation",
-      "era": "Modern (PST)"
+      "era": "Modern (PST)",
+      "timeOfDay": "night"
     },
     {
       "name": "Forest Thunderstorm & Rain (24/7)",
       "url": "https://www.youtube.com/watch?v=lF2Y2DgeL6o",
       "category": "relaxation",
       "description": "Heavy rain & thunder over a forest field",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "night"
     },
     {
       "name": "Lake Zurich & Swiss Alps Webcam (24/7)",
       "url": "https://www.youtube.com/watch?v=H0ni4uGyzto",
       "category": "relaxation",
       "description": "24/7 live Swiss Alps & Lake Zurich sky/aurora cam",
-      "era": "Space / Orbital"
+      "era": "Space / Orbital",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Wildlife in the Forest \u2014 Live (24/7)",
       "url": "https://www.youtube.com/watch?v=F0GOOP82094",
       "category": "relaxation",
       "description": "24/7 Nordic forest wildlife camera by Morten Hilmer",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Electric Horizon \u2014 Techno for Coding (24/7)",
       "url": "https://www.youtube.com/watch?v=7IMFZwPiEr4",
       "category": "cybersecurity",
       "description": "Hypnotic techno & deep house for coding and deep work",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "day"
     },
     {
       "name": "LAX Runways 24L/24R Live + ATC (24/7)",
       "url": "https://www.youtube.com/watch?v=n4I0d44oBEs",
       "category": "cybersecurity",
       "description": "24/7 live LAX aircraft arrivals & air traffic control",
-      "era": "Modern (PST)"
+      "era": "Modern (PST)",
+      "timeOfDay": "day"
     },
     {
       "name": "Deep Space Sleep Radio \u2014 Cosmic (24/7)",
       "url": "https://www.youtube.com/watch?v=_TI9M4BcT5E",
       "category": "both",
       "description": "24/7 space ambient visuals & cosmic soundscape",
-      "era": "Space / Orbital"
+      "era": "Space / Orbital",
+      "timeOfDay": "night"
     },
     {
       "name": "Deep Space Voyage \u2014 Ambient (24/7)",
       "url": "https://www.youtube.com/watch?v=MLjP00bGcLg",
       "category": "both",
       "description": "24/7 deep space voyage for focus and stillness",
-      "era": "Space / Orbital"
+      "era": "Space / Orbital",
+      "timeOfDay": "night"
     },
     {
       "name": "Rainy Jazz & Bossa Nova Radio (24/7)",
       "url": "https://www.youtube.com/watch?v=DSGyEsJ17cI",
       "category": "relaxation",
       "description": "24/7 chill piano & guitar jazz in rainy ambience",
-      "era": "1950s\u201360s Lounge"
+      "era": "1950s\u201360s Lounge",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Relaxing Jazz Piano Radio (24/7)",
       "url": "https://www.youtube.com/watch?v=Dx5qFachd3A",
       "category": "relaxation",
       "description": "24/7 slow jazz piano for work, study & unwind",
-      "era": "1950s\u201360s Lounge"
+      "era": "1950s\u201360s Lounge",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Calm Cafe Jazz \u2014 Winter Coffee Shop (24/7)",
       "url": "https://www.youtube.com/watch?v=LTFEmIIOvNQ",
       "category": "relaxation",
       "description": "Cozy winter coffee shop jazz ambience",
-      "era": "1950s\u201360s Lounge"
+      "era": "1950s\u201360s Lounge",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Japan Live Cameras + Smooth Jazz (24/7)",
       "url": "https://www.youtube.com/watch?v=jL6x2Bfqdak",
       "category": "relaxation",
       "description": "Live cameras across Japan with smooth jazz",
-      "era": "1950s\u201360s Lounge"
+      "era": "1950s\u201360s Lounge",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Japan Now \u2014 24/7 Live Cameras",
       "url": "https://www.youtube.com/watch?v=jLm26eRhrWg",
       "category": "relaxation",
       "description": "24/7 live street & skyline feeds from Japan",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "day"
     },
     {
       "name": "Seychelles Wild Beach & Waves 4K (24/7)",
       "url": "https://www.youtube.com/watch?v=Thtj8Ht7Z_c",
       "category": "relaxation",
       "description": "4K tropical beach & ocean wave sounds",
-      "era": "Modern (SCT)"
+      "era": "Modern (SCT)",
+      "timeOfDay": "sunset"
     },
     {
       "name": "DEEP WORK \u2014 Rainy Window Desk (24/7)",
       "url": "https://www.youtube.com/watch?v=H1BedUAB_18",
       "category": "cybersecurity",
       "description": "Dark cyberpunk focus music with rainy window desk",
-      "era": "Future / Cyber"
+      "era": "Future / Cyber",
+      "timeOfDay": "night"
     },
     {
       "name": "CRT Nightshift \u2014 Cyberpunk Coding (24/7)",
       "url": "https://www.youtube.com/watch?v=2FeJAWZK7jA",
       "category": "cybersecurity",
       "description": "Synthwave coding & night drive focus stream",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "night"
     },
     {
       "name": "SYNTHETICA \u2014 AI Synthwave Radio (24/7)",
       "url": "https://www.youtube.com/watch?v=PNyP6BMs4Nc",
       "category": "cybersecurity",
       "description": "24/7 AI synthwave & cyberpunk visuals",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "night"
     },
     {
       "name": "Miami Nights 1986 \u2014 Dreamwave (24/7)",
       "url": "https://www.youtube.com/watch?v=kLa2uXF-s0Y",
       "category": "cybersecurity",
       "description": "1986 retro synthwave, retrowave & dreamwave radio",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "sunset"
     },
     {
       "name": "SunoWave \u2014 Smooth Retrowave (24/7)",
       "url": "https://www.youtube.com/watch?v=KJRZ71WxxiU",
       "category": "cybersecurity",
       "description": "Smooth 80s retrowave & chill outrun stream",
-      "era": "1980s Retro"
+      "era": "1980s Retro",
+      "timeOfDay": "sunset"
     },
     {
       "name": "SXM Airport Maho Beach Live (24/7)",
       "url": "https://www.youtube.com/watch?v=2IQmpCXbOmM",
       "category": "cybersecurity",
       "description": "Flightradar24 live Sint Maarten aviation & beach cam",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "day"
     },
     {
       "name": "EarthCam Live: Dublin, Ireland (24/7)",
       "url": "https://www.youtube.com/watch?v=3nyPER2kzqk",
       "category": "relaxation",
       "description": "Live 24/7 street view from Dublin, Ireland",
-      "era": "Modern (GMT)"
+      "era": "Modern (GMT)",
+      "timeOfDay": "day"
     },
     {
       "name": "FOBOS Fireplace 4K \u2014 No Ads (24/7)",
       "url": "https://www.youtube.com/watch?v=cjsZyFd955U",
       "category": "relaxation",
       "description": "4K Ultra HD crackling fireplace with zero ads",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "night"
     },
     {
       "name": "Nereus Ocean Waves 4K Live (24/7)",
       "url": "https://www.youtube.com/watch?v=mPLHONZEXqU",
       "category": "relaxation",
       "description": "4K beach waves & pink noise for relaxation",
-      "era": "Modern (PST)"
+      "era": "Modern (PST)",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Lofi Girl \u2014 Beats to Sleep/Chill (24/7)",
       "url": "https://www.youtube.com/watch?v=JD-kMIpDfnY",
       "category": "relaxation",
       "description": "24/7 calm lo-fi beats for winding down",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "night"
     },
     {
       "name": "1940s Vintage Noir Jazz & Vinyl (24/7)",
       "url": "https://www.youtube.com/watch?v=PVDoQoF9_O4",
       "category": "both",
       "era": "1940s Noir",
-      "description": "Slow 1940s vintage noir jazz & vinyl crackle for late-night focus"
+      "description": "Slow 1940s vintage noir jazz & vinyl crackle for late-night focus",
+      "timeOfDay": "night"
     },
     {
       "name": "Classical Piano & Fireplace (24/7)",
       "url": "https://www.youtube.com/watch?v=y6TZHLAzg5o",
       "category": "both",
       "era": "Classical (1700s\u20131800s)",
-      "description": "Mozart, Chopin & Bach piano by a warm fireplace"
+      "description": "Mozart, Chopin & Bach piano by a warm fireplace",
+      "timeOfDay": "night"
     },
     {
       "name": "Classical Piano & Violin \u2014 Focus (24/7)",
       "url": "https://www.youtube.com/watch?v=XpE7NJ_mK50",
       "category": "both",
       "era": "Classical (1700s\u20131800s)",
-      "description": "Winter morning classical piano & violin for deep work"
+      "description": "Winter morning classical piano & violin for deep work",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Seoul 4K Han River Skyline + Lofi (24/7)",
       "url": "https://www.youtube.com/watch?v=vk5BHoDxXf0",
       "category": "relaxation",
       "era": "Modern (KST)",
-      "description": "Live 4K Seoul Han River & bridge skyline with lofi"
+      "description": "Live 4K Seoul Han River & bridge skyline with lofi",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Bryant Park NYC Winter Cam (24/7)",
       "url": "https://www.youtube.com/watch?v=huYIgYbYQgM",
       "category": "relaxation",
       "era": "Modern (EST)",
-      "description": "Live New York City Bryant Park Winter Village cam"
+      "description": "Live New York City Bryant Park Winter Village cam",
+      "timeOfDay": "day"
     },
     {
       "name": "Lofi Girl \u2014 Cozy Ambience Radio (24/7)",
       "url": "https://www.youtube.com/watch?v=4t4AQ15yj1M",
       "category": "relaxation",
       "era": "Modern Cozy",
-      "description": "Cozy seasonal lofi ambience to relax & unwind"
+      "description": "Cozy seasonal lofi ambience to relax & unwind",
+      "timeOfDay": "night"
     },
     {
       "name": "SunoWave \u2014 80s High-Energy Outrun (24/7)",
       "url": "https://www.youtube.com/watch?v=r6DFQ_7Pc0g",
       "category": "cybersecurity",
       "era": "1980s Retro",
-      "description": "High-energy 1980s synthwave & outrun beats"
+      "description": "High-energy 1980s synthwave & outrun beats",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Snowy Coffee Shop Jazz & Fire (24/7)",
       "url": "https://www.youtube.com/watch?v=jQPW1e352uY",
       "category": "relaxation",
       "era": "1950s\u201360s Lounge",
-      "description": "Soft jazz in a snowy cafe with warm fireplace ambience"
+      "description": "Soft jazz in a snowy cafe with warm fireplace ambience",
+      "timeOfDay": "night"
     },
     {
       "name": "Night Jazz \u2014 Cozy Urban Bedroom (24/7)",
       "url": "https://www.youtube.com/watch?v=kgR2YNqwKsE",
       "category": "relaxation",
       "era": "1950s\u201360s Lounge",
-      "description": "Smooth piano jazz in a calm late-night city apartment"
+      "description": "Smooth piano jazz in a calm late-night city apartment",
+      "timeOfDay": "night"
     },
     {
       "name": "Seaport Apartment Calm Jazz (24/7)",
       "url": "https://www.youtube.com/watch?v=_hYFoAYqOY8",
       "category": "relaxation",
       "era": "1950s\u201360s Lounge",
-      "description": "Calm jazz overlooking a peaceful harbor seaport"
+      "description": "Calm jazz overlooking a peaceful harbor seaport",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Medieval Fantasy Music \u2014 Focus (24/7)",
       "url": "https://www.youtube.com/watch?v=3Qt8xjMb86Y",
       "category": "both",
       "description": "Medieval fantasy ambient soundscape for focus & relaxation",
-      "era": "Medieval Era"
+      "era": "Medieval Era",
+      "timeOfDay": "day"
     },
     {
       "name": "Liquid Drum & Bass / Jungle (24/7)",
       "url": "https://www.youtube.com/watch?v=JLk1PzXZ3MI",
       "category": "cybersecurity",
       "description": "Atmospheric 1990s jungle & liquid DnB for coding & deep work",
-      "era": "1990s Jungle/DnB"
+      "era": "1990s Jungle/DnB",
+      "timeOfDay": "day"
     },
     {
       "name": "Progressive Trance \u2014 Hypnotic (24/7)",
       "url": "https://www.youtube.com/watch?v=0Sm23bgSUa4",
       "category": "cybersecurity",
       "description": "Deep melodic & hypnotic 2000s-style progressive trance",
-      "era": "2000s Trance"
+      "era": "2000s Trance",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Anjunadeep Radio \u2014 WFH Deep House (24/7)",
       "url": "https://www.youtube.com/watch?v=AkZuqGvcLME",
       "category": "both",
       "description": "Anjunadeep deep house & progressive for work from home",
-      "era": "Modern Deep House"
+      "era": "Modern Deep House",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "The Grand Sound \u2014 Progressive Focus (24/7)",
       "url": "https://www.youtube.com/watch?v=6Q7tdD5lJxg",
       "category": "cybersecurity",
       "description": "Relaxing progressive house tailored for deep focus",
-      "era": "Modern Deep House"
+      "era": "Modern Deep House",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Minimal Techno & Melodic Deep (24/7)",
       "url": "https://www.youtube.com/watch?v=UYOb37KRFqk",
       "category": "cybersecurity",
       "description": "Minimal techno & melodic house for late-night engineering",
-      "era": "Future / Cyber"
+      "era": "Future / Cyber",
+      "timeOfDay": "night"
     },
     {
       "name": "Tokyo Odaiba & Rainbow Bridge (24/7)",
       "url": "https://www.youtube.com/watch?v=hlbh4P0Mz8M",
       "category": "relaxation",
       "description": "Live Tokyo Odaiba waterfront & Rainbow Bridge with lofi",
-      "era": "Modern (JST)"
+      "era": "Modern (JST)",
+      "timeOfDay": "sunset"
     },
     {
       "name": "Calm Acoustic Guitar & Piano (24/7)",
       "url": "https://www.youtube.com/watch?v=VkF0FXMJmXk",
       "category": "relaxation",
       "description": "Gentle acoustic guitar & piano for stress relief",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "sunrise"
     },
     {
       "name": "Snowy Cabin Retreat 4K \u2014 Fire & Snow (24/7)",
       "url": "https://www.youtube.com/watch?v=6YAIEh1-A60",
       "category": "relaxation",
       "description": "4K cozy winter cabin with fireplace & falling snow",
-      "era": "Ambient / Timeless"
+      "era": "Ambient / Timeless",
+      "timeOfDay": "night"
     },
     {
       "name": "Northern Lights Cabin, Snow & Jazz (24/7)",
       "url": "https://www.youtube.com/watch?v=GeL4XFgT4o8",
       "category": "relaxation",
       "description": "Aurora borealis cabin with snow & warm winter jazz",
-      "era": "1950s\u201360s Lounge"
+      "era": "1950s\u201360s Lounge",
+      "timeOfDay": "night"
     }
   ]
 }

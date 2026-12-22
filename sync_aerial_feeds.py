@@ -16,6 +16,7 @@ import time
 import uuid
 
 AERIAL_ROOT = pathlib.Path("/Users/Shared/Aerial")
+LIVE_FEEDS_INDEX_PATH = AERIAL_ROOT / "live-feeds.json"
 LIVE_ENTRIES_PATH = AERIAL_ROOT / "Sources" / "Live Feeds" / "entries.json"
 PLAYLISTS_DIR = AERIAL_ROOT / "Playlists"
 PLAYLIST_INDEX_PATH = PLAYLISTS_DIR / "_index.json"
@@ -217,6 +218,24 @@ def ensure_playlists(feeds: list[dict[str, str]], by_name: dict[str, str]) -> No
     PLAYLIST_INDEX_PATH.write_text(json.dumps(idx, indent=2))
 
 
+def sync_time_of_day(feeds: list[dict[str, str]]) -> None:
+    by_name = {f["name"]: f.get("timeOfDay", "day") for f in feeds}
+    if LIVE_FEEDS_INDEX_PATH.exists():
+        lf = json.loads(LIVE_FEEDS_INDEX_PATH.read_text())
+        for item in lf.get("feeds", []):
+            name = item.get("displayName")
+            if name in by_name:
+                item["timeOfDay"] = by_name[name]
+        LIVE_FEEDS_INDEX_PATH.write_text(json.dumps(lf, indent=2))
+    if LIVE_ENTRIES_PATH.exists():
+        ent = json.loads(LIVE_ENTRIES_PATH.read_text())
+        for asset in ent.get("assets", []):
+            name = asset.get("accessibilityLabel")
+            if name in by_name:
+                asset["timeOfDay"] = by_name[name]
+        LIVE_ENTRIES_PATH.write_text(json.dumps(ent, indent=2))
+
+
 def configure_screensaver(mute_sound: bool | None = None) -> None:
     if not SCREENSAVER_JSON_PATH.exists():
         return
@@ -224,7 +243,18 @@ def configure_screensaver(mute_sound: bool | None = None) -> None:
     videos = ss.setdefault("videos", {})
     videos["saverAdvanceAtLaunch"] = True
     videos["intVideoFormat"] = 5  # Prefer 4K HDR
+    videos["allowSkips"] = True
     videos.setdefault("sourcesEnabled", {})["Live Feeds"] = True
+
+    time_cfg = ss.setdefault("time", {})
+    time_cfg["intTimeMode"] = 2  # Manual sunrise/sunset
+    time_cfg["manualSunrise"] = "07:30"
+    time_cfg["manualSunset"] = "17:30"
+    time_cfg["darkModeNightOverride"] = True
+    time_cfg["intSolarSliceMode"] = 4
+
+    ss.setdefault("updatesPrefs", {})["checkForUpdates"] = True
+
     if mute_sound is not None:
         ss.setdefault("advanced", {})["muteSound"] = mute_sound
     SCREENSAVER_JSON_PATH.write_text(json.dumps(ss, indent=2))
@@ -291,6 +321,7 @@ def main() -> None:
         time.sleep(3)
 
     by_name = load_existing_feed_names()
+    sync_time_of_day(selected)
     ensure_playlists(selected, by_name)
     configure_screensaver(mute_sound=args.mute_sound)
 
