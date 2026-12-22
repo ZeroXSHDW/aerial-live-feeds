@@ -178,11 +178,17 @@ def ensure_playlists(feeds: list[dict[str, str]], by_name: dict[str, str]) -> No
         for f in feeds
         if f["category"] in ("relaxation", "both") and f["name"] in by_name
     ]
+    era_ids = [
+        by_name[f["name"]]
+        for f in feeds
+        if f.get("era") and f["name"] in by_name
+    ]
     all_ids = [by_name[f["name"]] for f in feeds if f["name"] in by_name]
 
     targets = [
         ("Cybersecurity & Focus (Live)", cyber_ids),
         ("Relaxation & 4K Nature (Live)", relax_ids),
+        ("Time-Travel & World Clocks (Live)", era_ids),
         ("All Live Feeds (24/7)", all_ids),
     ]
 
