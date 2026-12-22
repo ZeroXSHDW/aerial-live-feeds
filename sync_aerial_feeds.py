@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Sync curated 24/7 YouTube live feeds and playlists into Aerial.app (macOS)."""
+"""
+Aerial Live Feeds — Sync & Playlist Manager for Aerial.app (macOS)
+Maintained by ZeroDev LLC (https://zerodevllc.com)
+"""
 
 from __future__ import annotations
 
@@ -207,23 +210,45 @@ def ensure_playlists(feeds: list[dict[str, str]], by_name: dict[str, str]) -> No
     PLAYLIST_INDEX_PATH.write_text(json.dumps(idx, indent=2))
 
 
-def configure_screensaver() -> None:
+def configure_screensaver(mute_sound: bool | None = None) -> None:
     if not SCREENSAVER_JSON_PATH.exists():
         return
     ss = json.loads(SCREENSAVER_JSON_PATH.read_text())
-    ss.setdefault("videos", {})["saverAdvanceAtLaunch"] = True
-    ss["videos"].setdefault("sourcesEnabled", {})["Live Feeds"] = True
+    videos = ss.setdefault("videos", {})
+    videos["saverAdvanceAtLaunch"] = True
+    videos["intVideoFormat"] = 5  # Prefer 4K HDR
+    videos.setdefault("sourcesEnabled", {})["Live Feeds"] = True
+    if mute_sound is not None:
+        ss.setdefault("advanced", {})["muteSound"] = mute_sound
     SCREENSAVER_JSON_PATH.write_text(json.dumps(ss, indent=2))
 
 
+def print_status() -> None:
+    existing = load_existing_feed_names()
+    print(f"Aerial Live Feeds installed: {len(existing)}")
+    if PLAYLIST_INDEX_PATH.exists():
+        idx = json.loads(PLAYLIST_INDEX_PATH.read_text())
+        for p in idx.get("playlists", []):
+            print(f"  Playlist '{p['name']}': {p.get('entryCount', 0)} feeds")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync 24/7 YouTube live feeds into Aerial.app")
+    parser = argparse.ArgumentParser(
+        description="Sync 24/7 YouTube live feeds into Aerial.app (ZeroDev LLC — zerodevllc.com)"
+    )
     parser.add_argument("--feeds", default=str(pathlib.Path(__file__).with_name("feeds.json")))
     parser.add_argument("--category", choices=["all", "cybersecurity", "relaxation"], default="all")
     parser.add_argument("--verify", action="store_true", help="Verify each feed resolves via yt-dlp before adding")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying Aerial.app")
+    parser.add_argument("--status", action="store_true", help="Show current Aerial.app Live Feeds and playlist counts")
+    parser.add_argument("--mute", dest="mute_sound", action="store_true", default=None, help="Mute Aerial screensaver audio")
+    parser.add_argument("--unmute", dest="mute_sound", action="store_false", help="Unmute Aerial screensaver audio")
     parser.add_argument("--no-restart", action="store_true", help="Do not restart Aerial.app after updating playlists")
     args = parser.parse_args()
+
+    if args.status:
+        print_status()
+        return
 
     check_prereqs()
 
@@ -260,7 +285,7 @@ def main() -> None:
 
     by_name = load_existing_feed_names()
     ensure_playlists(selected, by_name)
-    configure_screensaver()
+    configure_screensaver(mute_sound=args.mute_sound)
 
     if not args.no_restart:
         subprocess.run(["osascript", "-e", 'quit app "Aerial"'], check=False)
