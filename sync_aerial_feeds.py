@@ -7,6 +7,7 @@ Maintained by ZeroDev LLC (https://zerodevllc.com)
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import pathlib
 import shutil
@@ -21,6 +22,8 @@ LIVE_ENTRIES_PATH = AERIAL_ROOT / "Sources" / "Live Feeds" / "entries.json"
 PLAYLISTS_DIR = AERIAL_ROOT / "Playlists"
 PLAYLIST_INDEX_PATH = PLAYLISTS_DIR / "_index.json"
 SCREENSAVER_JSON_PATH = AERIAL_ROOT / "screensaver.json"
+COMPANION_JSON_PATH = AERIAL_ROOT / "companion.json"
+OVERLAY_JSON_PATH = AERIAL_ROOT / "overlay-config.json"
 
 YTDLP_FORMAT = "best[protocol^=m3u8]/bestvideo*[protocol^=m3u8]/best/bestvideo*"
 
@@ -236,28 +239,94 @@ def sync_time_of_day(feeds: list[dict[str, str]]) -> None:
         LIVE_ENTRIES_PATH.write_text(json.dumps(ent, indent=2))
 
 
-def configure_screensaver(mute_sound: bool | None = None) -> None:
-    if not SCREENSAVER_JSON_PATH.exists():
+def resolve_m3u8(url: str) -> str | None:
+    try:
+        res = subprocess.run(
+            ["yt-dlp", "-f", YTDLP_FORMAT, "--get-url", url],
+            text=True,
+            capture_output=True,
+            timeout=20,
+        )
+        if res.returncode == 0:
+            for line in res.stdout.splitlines():
+                if line.startswith("http"):
+                    return line.strip()
+    except subprocess.TimeoutExpired:
+        pass
+    return None
+
+
+def refresh_live_urls(max_workers: int = 8) -> None:
+    if not LIVE_FEEDS_INDEX_PATH.exists():
         return
-    ss = json.loads(SCREENSAVER_JSON_PATH.read_text())
-    videos = ss.setdefault("videos", {})
-    videos["saverAdvanceAtLaunch"] = True
-    videos["intVideoFormat"] = 5  # Prefer 4K HDR
-    videos["allowSkips"] = True
-    videos.setdefault("sourcesEnabled", {})["Live Feeds"] = True
+    lf = json.loads(LIVE_FEEDS_INDEX_PATH.read_text())
+    feeds = lf.get("feeds", [])
+    print(f"Refreshing {len(feeds)} live stream URLs via yt-dlp ({max_workers} workers)...")
+    cf_now = time.time() - 978307200.0
+    resolved_by_id: dict[str, str] = {}
 
-    time_cfg = ss.setdefault("time", {})
-    time_cfg["intTimeMode"] = 2  # Manual sunrise/sunset
-    time_cfg["manualSunrise"] = "07:30"
-    time_cfg["manualSunset"] = "17:30"
-    time_cfg["darkModeNightOverride"] = True
-    time_cfg["intSolarSliceMode"] = 4
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        fut_map = {pool.submit(resolve_m3u8, f["sourceURL"]): f for f in feeds if f.get("sourceURL")}
+        for fut in concurrent.futures.as_completed(fut_map):
+            f = fut_map[fut]
+            m3u8 = fut.result()
+            if m3u8:
+                f["resolvedURL"] = m3u8
+                f["resolvedAt"] = cf_now
+                resolved_by_id[f["id"]] = m3u8
 
-    ss.setdefault("updatesPrefs", {})["checkForUpdates"] = True
+    LIVE_FEEDS_INDEX_PATH.write_text(json.dumps(lf, indent=2))
+    if LIVE_ENTRIES_PATH.exists() and resolved_by_id:
+        ent = json.loads(LIVE_ENTRIES_PATH.read_text())
+        for a in ent.get("assets", []):
+            m3u8 = resolved_by_id.get(a.get("id", ""))
+            if m3u8:
+                for key in list(a.keys()):
+                    if key == "url" or key.startswith("url-"):
+                        a[key] = m3u8
+        LIVE_ENTRIES_PATH.write_text(json.dumps(ent, indent=2))
+    print(f"Refreshed {len(resolved_by_id)}/{len(feeds)} stream URLs.")
 
-    if mute_sound is not None:
-        ss.setdefault("advanced", {})["muteSound"] = mute_sound
-    SCREENSAVER_JSON_PATH.write_text(json.dumps(ss, indent=2))
+
+def configure_aerial(mute_sound: bool | None = None) -> None:
+    if SCREENSAVER_JSON_PATH.exists():
+        ss = json.loads(SCREENSAVER_JSON_PATH.read_text())
+        videos = ss.setdefault("videos", {})
+        videos["saverAdvanceAtLaunch"] = True
+        videos["intVideoFormat"] = 5  # Prefer 4K HDR
+        videos["intFadeMode"] = 1     # Smooth fade transitions
+        videos["allowSkips"] = True
+        videos.setdefault("sourcesEnabled", {})["Live Feeds"] = True
+
+        time_cfg = ss.setdefault("time", {})
+        time_cfg["intTimeMode"] = 2  # Manual sunrise/sunset
+        time_cfg["manualSunrise"] = "07:30"
+        time_cfg["manualSunset"] = "17:30"
+        time_cfg["darkModeNightOverride"] = True
+        time_cfg["intSolarSliceMode"] = 4
+
+        ss.setdefault("updatesPrefs", {})["checkForUpdates"] = True
+        if mute_sound is not None:
+            ss.setdefault("advanced", {})["muteSound"] = mute_sound
+        SCREENSAVER_JSON_PATH.write_text(json.dumps(ss, indent=2))
+
+    if COMPANION_JSON_PATH.exists():
+        comp = json.loads(COMPANION_JSON_PATH.read_text())
+        comp["desktopAutoAdvance"] = True
+        comp["desktopAutoAdvanceMinutes"] = 5
+        comp["desktopAutoPause"] = True
+        comp["desktopPauseOnCamera"] = True
+        comp["desktopPauseOnLowPower"] = True
+        comp["desktopPauseOnThermal"] = True
+        comp["globalShortcutsEnabled"] = True
+        comp["playlistShuffle"] = True
+        COMPANION_JSON_PATH.write_text(json.dumps(comp, indent=2))
+
+    if OVERLAY_JSON_PATH.exists():
+        ov = json.loads(OVERLAY_JSON_PATH.read_text())
+        ov["showVersionAtStartup"] = False
+        ov["showOverlaysOnLockScreen"] = True
+        OVERLAY_JSON_PATH.write_text(json.dumps(ov, indent=2))
 
 
 def print_status() -> None:
@@ -276,6 +345,8 @@ def main() -> None:
     parser.add_argument("--feeds", default=str(pathlib.Path(__file__).with_name("feeds.json")))
     parser.add_argument("--category", choices=["all", "cybersecurity", "relaxation"], default="all")
     parser.add_argument("--verify", action="store_true", help="Verify each feed resolves via yt-dlp before adding")
+    parser.add_argument("--refresh", action="store_true", help="Parallel-refresh all resolved HLS URLs via yt-dlp")
+    parser.add_argument("--config-only", action="store_true", help="Apply playlists, timeOfDay, and Aerial settings without adding feeds")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying Aerial.app")
     parser.add_argument("--status", action="store_true", help="Show current Aerial.app Live Feeds and playlist counts")
     parser.add_argument("--mute", dest="mute_sound", action="store_true", default=None, help="Mute Aerial screensaver audio")
@@ -295,35 +366,39 @@ def main() -> None:
     else:
         selected = feeds_cfg
 
-    existing = load_existing_feed_names()
-    missing = [f for f in selected if f["name"] not in existing]
+    if not args.config_only:
+        existing = load_existing_feed_names()
+        missing = [f for f in selected if f["name"] not in existing]
 
-    print(f"Selected feeds: {len(selected)} | Already in Aerial: {len(selected) - len(missing)} | To add: {len(missing)}")
+        print(f"Selected feeds: {len(selected)} | Already in Aerial: {len(selected) - len(missing)} | To add: {len(missing)}")
 
-    if args.verify:
-        verified = []
-        for f in missing:
-            ok = verify_feed_live(f["url"])
-            print(f"  [{'LIVE' if ok else 'SKIP'}] {f['name']}")
-            if ok:
-                verified.append(f)
-        missing = verified
+        if args.verify:
+            verified = []
+            for f in missing:
+                ok = verify_feed_live(f["url"])
+                print(f"  [{'LIVE' if ok else 'SKIP'}] {f['name']}")
+                if ok:
+                    verified.append(f)
+            missing = verified
 
-    if args.dry_run:
-        for f in missing:
-            print(f"  [DRY-RUN] Would add: {f['name']} -> {f['url']}")
-        return
+        if args.dry_run:
+            for f in missing:
+                print(f"  [DRY-RUN] Would add: {f['name']} -> {f['url']}")
+            return
 
-    if missing:
-        print(f"Adding {len(missing)} feed(s) to Aerial.app...")
-        add_feeds_via_aerial_ui(missing)
-        print("Waiting for Aerial.app to resolve streams via yt-dlp...")
-        time.sleep(3)
+        if missing:
+            print(f"Adding {len(missing)} feed(s) to Aerial.app...")
+            add_feeds_via_aerial_ui(missing)
+            print("Waiting for Aerial.app to resolve streams via yt-dlp...")
+            time.sleep(3)
+
+    if args.refresh:
+        refresh_live_urls()
 
     by_name = load_existing_feed_names()
     sync_time_of_day(selected)
     ensure_playlists(selected, by_name)
-    configure_screensaver(mute_sound=args.mute_sound)
+    configure_aerial(mute_sound=args.mute_sound)
 
     if not args.no_restart:
         subprocess.run(["osascript", "-e", 'quit app "Aerial"'], check=False)

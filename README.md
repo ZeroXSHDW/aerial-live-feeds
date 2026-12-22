@@ -103,6 +103,8 @@ python3 sync_aerial_feeds.py --verify
 | --- | --- |
 | `--category all\|cybersecurity\|relaxation` | Sync only a specific category (default: `all`) |
 | `--verify` | Check each missing stream with `yt-dlp` before adding |
+| `--refresh` | Parallel-refresh all 70 HLS `.m3u8` URLs via `yt-dlp` |
+| `--config-only` | Apply playlists, `timeOfDay`, and all Aerial settings without UI automation |
 | `--dry-run` | Preview feeds to add without modifying `Aerial.app` |
 | `--status` | Print installed Live Feeds count and playlist sizes |
 | `--mute` / `--unmute` | Mute or unmute `Aerial.app` screensaver audio |
