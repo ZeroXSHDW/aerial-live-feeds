@@ -2,12 +2,12 @@
 
 # Aerial Live Feeds
 
-**60 Curated 24/7 YouTube Live Streams & Automated Playlist Sync for macOS [Aerial.app](https://aerialscreensaver.github.io/)**
+**70 Curated 24/7 YouTube Live Streams & Automated Playlist Sync for macOS [Aerial.app](https://aerialscreensaver.github.io/)**
 
 Built & maintained by **[ZeroDev LLC](https://zerodevllc.com)**
 
 [![ZeroDev LLC](https://img.shields.io/badge/ZeroDev_LLC-zerodevllc.com-0A66C2?style=for-the-badge)](https://zerodevllc.com)
-[![Streams](https://img.shields.io/badge/Live_Streams-60_Active-EF4444?style=for-the-badge)](feeds.json)
+[![Streams](https://img.shields.io/badge/Live_Streams-70_Active-EF4444?style=for-the-badge)](feeds.json)
 [![macOS](https://img.shields.io/badge/macOS-Aerial_v4.2+-000000?style=for-the-badge&logo=apple)](https://aerialscreensaver.github.io/)
 [![Python](https://img.shields.io/badge/Python-3.9+_Stdlib-3776AB?style=for-the-badge&logo=python&logoColor=white)](sync_aerial_feeds.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
@@ -25,33 +25,45 @@ Built & maintained by **[ZeroDev LLC](https://zerodevllc.com)**
     <td align="center"><a href="https://www.youtube.com/watch?v=fy2LtxV16Bs"><img src="https://i.ytimg.com/vi/fy2LtxV16Bs/mqdefault.jpg" width="260" /><br/><b>Dark Hacker Terminal</b></a></td>
   </tr>
   <tr>
+    <td align="center"><a href="https://www.youtube.com/watch?v=3Qt8xjMb86Y"><img src="https://i.ytimg.com/vi/3Qt8xjMb86Y/mqdefault.jpg" width="260" /><br/><b>Medieval Fantasy Ambience</b></a></td>
     <td align="center"><a href="https://www.youtube.com/watch?v=PVDoQoF9_O4"><img src="https://i.ytimg.com/vi/PVDoQoF9_O4/mqdefault.jpg" width="260" /><br/><b>1940s Vintage Noir Jazz</b></a></td>
-    <td align="center"><a href="https://www.youtube.com/watch?v=_k-5U7IeK8g"><img src="https://i.ytimg.com/vi/_k-5U7IeK8g/mqdefault.jpg" width="260" /><br/><b>Tokyo Bay 4K Live + Jazz</b></a></td>
-    <td align="center"><a href="https://www.youtube.com/watch?v=aeN0kuZ3bn0"><img src="https://i.ytimg.com/vi/aeN0kuZ3bn0/mqdefault.jpg" width="260" /><br/><b>Cozy Fireplace 4K</b></a></td>
+    <td align="center"><a href="https://www.youtube.com/watch?v=AkZuqGvcLME"><img src="https://i.ytimg.com/vi/AkZuqGvcLME/mqdefault.jpg" width="260" /><br/><b>Anjunadeep Deep House</b></a></td>
   </tr>
 </table>
 
 ---
 
+## Time-Period & Mood Matrix
+
+| Era / Timezone | Vibe & Purpose | Sample Streams |
+| --- | --- | --- |
+| **Medieval & Classical (1700s–1800s)** | Acoustic focus, reading, deep architectural thinking | Medieval Fantasy, Mozart/Chopin/Bach Fireplace |
+| **1940s Noir & 1950s–60s Lounge** | Warm vinyl crackle, late-night unwind, rainy jazz | 1940s Noir Jazz, Snowy Café, Seaport Jazz |
+| **1980s Retro & 1990s–2000s Electronic** | High-flow coding, outrun, liquid DnB, progressive trance | 1987 Terminal, Nightride FM, Liquid DnB, Trance |
+| **Modern World Clocks (GMT → JST)** | Live sunlight/night cycle across global cities | Dublin, Zurich, Namibia, Himalayas, Seoul, Tokyo, NYC, LAX |
+| **Future, Cyber & Orbital Space** | SOC aesthetic, threat maps, 4K Earth from orbit | Global Cyber Threat Map, Dark Terminal, Sen 4K ISS, Starbase |
+
+---
+
 ## Overview
 
-`aerial-live-feeds` turns **[Aerial.app](https://aerialscreensaver.github.io/)** on macOS into a live 4K ambient command center—spanning **Cybersecurity / Deep-Focus**, **4K Nature & Relaxation**, **Historical Eras** (Classical 1700s–1800s, 1940s Noir, 1950s–60s Lounge, 1980s Synthwave, 2100s+ Cyberpunk), and **Global Time-Zone Cams** (Dublin, Zurich, Seoul, Tokyo, Himalayas, Seychelles, NYC, LAX, Namibia).
+`aerial-live-feeds` turns **[Aerial.app](https://aerialscreensaver.github.io/)** on macOS into a live 4K ambient command center—built for both **deep technical work** and **pure relaxation**.
 
 `sync_aerial_feeds.py` automatically:
 1. Verifies streams are live via `yt-dlp` (`--verify`).
 2. Adds missing feeds natively through Aerial's **Video Library → Live Feeds** sheet so Aerial resolves HLS `.m3u8` URLs and caches thumbnails.
 3. Generates and syncs **4 dedicated 1-click playlists** under **MY PLAYLISTS**:
-   - **`Cybersecurity & Focus (Live)`** — Cyber threat maps, terminals, synthwave/coding stations, SpaceX & ISS.
-   - **`Relaxation & 4K Nature (Live)`** — ISS 4K Earth, fireplaces, rain, ocean waves, jazz cafés, wildlife & world cams.
-   - **`Time-Travel & World Clocks (Live)`** — Era-themed streams (Classical, 1940s Noir, 1950s–60s Lounge, 1980s Retro) + live global timezone cams.
-   - **`All Live Feeds (24/7)`** — All **60** live streams in one 100%-live rotation.
+   - **`Cybersecurity & Focus (Live)`** — Cyber threat maps, terminals, synthwave/DnB/trance/deep house coding stations, SpaceX & ISS.
+   - **`Relaxation & 4K Nature (Live)`** — ISS 4K Earth, fireplaces, rain cabins, ocean waves, jazz cafés, wildlife & world cams.
+   - **`Time-Travel & World Clocks (Live)`** — Historical-era streams (Medieval, Classical, 1940s Noir, 1950s–60s Lounge, 1980s–2000s) + live global timezone cams.
+   - **`All Live Feeds (24/7)`** — All **70** live streams in one 100%-live rotation.
 4. Tunes `/Users/Shared/Aerial/screensaver.json` (`saverAdvanceAtLaunch: true`, `intVideoFormat: 5` for 4K HDR, `sourcesEnabled["Live Feeds"]: true`).
 
 ## How It Works
 
 ```mermaid
 flowchart LR
-    A["feeds.json (60 Streams)"] --> B["sync_aerial_feeds.py"]
+    A["feeds.json (70 Streams)"] --> B["sync_aerial_feeds.py"]
     B -->|"--verify (optional)"| C["yt-dlp (.m3u8 check)"]
     B -->|"osascript UI"| D["Aerial.app Live Feeds"]
     D -->|"resolves & thumbs"| E["/Users/Shared/Aerial/Sources/Live Feeds/entries.json"]
@@ -98,7 +110,7 @@ python3 sync_aerial_feeds.py --verify
 
 ---
 
-## Complete 60-Stream Directory (`feeds.json`)
+## Complete 70-Stream Directory (`feeds.json`)
 
 | Preview | Stream | Category | Era / Timezone | Link |
 | --- | --- | --- | --- | --- |
@@ -162,6 +174,16 @@ python3 sync_aerial_feeds.py --verify
 | <img src="https://i.ytimg.com/vi/jQPW1e352uY/mqdefault.jpg" width="160" alt="Snowy Coffee Shop Jazz & Fire (24/7)" /> | **Snowy Coffee Shop Jazz & Fire (24/7)** | `Relaxation` | 1950s–60s Lounge | [Watch](https://www.youtube.com/watch?v=jQPW1e352uY) |
 | <img src="https://i.ytimg.com/vi/kgR2YNqwKsE/mqdefault.jpg" width="160" alt="Night Jazz — Cozy Urban Bedroom (24/7)" /> | **Night Jazz — Cozy Urban Bedroom (24/7)** | `Relaxation` | 1950s–60s Lounge | [Watch](https://www.youtube.com/watch?v=kgR2YNqwKsE) |
 | <img src="https://i.ytimg.com/vi/_hYFoAYqOY8/mqdefault.jpg" width="160" alt="Seaport Apartment Calm Jazz (24/7)" /> | **Seaport Apartment Calm Jazz (24/7)** | `Relaxation` | 1950s–60s Lounge | [Watch](https://www.youtube.com/watch?v=_hYFoAYqOY8) |
+| <img src="https://i.ytimg.com/vi/3Qt8xjMb86Y/mqdefault.jpg" width="160" alt="Medieval Fantasy Music — Focus (24/7)" /> | **Medieval Fantasy Music — Focus (24/7)** | `Both` | Medieval Era | [Watch](https://www.youtube.com/watch?v=3Qt8xjMb86Y) |
+| <img src="https://i.ytimg.com/vi/JLk1PzXZ3MI/mqdefault.jpg" width="160" alt="Liquid Drum & Bass / Jungle (24/7)" /> | **Liquid Drum & Bass / Jungle (24/7)** | `Cybersecurity` | 1990s Jungle/DnB | [Watch](https://www.youtube.com/watch?v=JLk1PzXZ3MI) |
+| <img src="https://i.ytimg.com/vi/0Sm23bgSUa4/mqdefault.jpg" width="160" alt="Progressive Trance — Hypnotic (24/7)" /> | **Progressive Trance — Hypnotic (24/7)** | `Cybersecurity` | 2000s Trance | [Watch](https://www.youtube.com/watch?v=0Sm23bgSUa4) |
+| <img src="https://i.ytimg.com/vi/AkZuqGvcLME/mqdefault.jpg" width="160" alt="Anjunadeep Radio — WFH Deep House (24/7)" /> | **Anjunadeep Radio — WFH Deep House (24/7)** | `Both` | Modern Deep House | [Watch](https://www.youtube.com/watch?v=AkZuqGvcLME) |
+| <img src="https://i.ytimg.com/vi/6Q7tdD5lJxg/mqdefault.jpg" width="160" alt="The Grand Sound — Progressive Focus (24/7)" /> | **The Grand Sound — Progressive Focus (24/7)** | `Cybersecurity` | Modern Deep House | [Watch](https://www.youtube.com/watch?v=6Q7tdD5lJxg) |
+| <img src="https://i.ytimg.com/vi/UYOb37KRFqk/mqdefault.jpg" width="160" alt="Minimal Techno & Melodic Deep (24/7)" /> | **Minimal Techno & Melodic Deep (24/7)** | `Cybersecurity` | Future / Cyber | [Watch](https://www.youtube.com/watch?v=UYOb37KRFqk) |
+| <img src="https://i.ytimg.com/vi/hlbh4P0Mz8M/mqdefault.jpg" width="160" alt="Tokyo Odaiba & Rainbow Bridge (24/7)" /> | **Tokyo Odaiba & Rainbow Bridge (24/7)** | `Relaxation` | Modern (JST) | [Watch](https://www.youtube.com/watch?v=hlbh4P0Mz8M) |
+| <img src="https://i.ytimg.com/vi/VkF0FXMJmXk/mqdefault.jpg" width="160" alt="Calm Acoustic Guitar & Piano (24/7)" /> | **Calm Acoustic Guitar & Piano (24/7)** | `Relaxation` | Ambient / Timeless | [Watch](https://www.youtube.com/watch?v=VkF0FXMJmXk) |
+| <img src="https://i.ytimg.com/vi/6YAIEh1-A60/mqdefault.jpg" width="160" alt="Snowy Cabin Retreat 4K — Fire & Snow (24/7)" /> | **Snowy Cabin Retreat 4K — Fire & Snow (24/7)** | `Relaxation` | Ambient / Timeless | [Watch](https://www.youtube.com/watch?v=6YAIEh1-A60) |
+| <img src="https://i.ytimg.com/vi/GeL4XFgT4o8/mqdefault.jpg" width="160" alt="Northern Lights Cabin, Snow & Jazz (24/7)" /> | **Northern Lights Cabin, Snow & Jazz (24/7)** | `Relaxation` | 1950s–60s Lounge | [Watch](https://www.youtube.com/watch?v=GeL4XFgT4o8) |
 
 ---
 

@@ -420,6 +420,76 @@
       "category": "relaxation",
       "era": "1950s\u201360s Lounge",
       "description": "Calm jazz overlooking a peaceful harbor seaport"
+    },
+    {
+      "name": "Medieval Fantasy Music \u2014 Focus (24/7)",
+      "url": "https://www.youtube.com/watch?v=3Qt8xjMb86Y",
+      "category": "both",
+      "description": "Medieval fantasy ambient soundscape for focus & relaxation",
+      "era": "Medieval Era"
+    },
+    {
+      "name": "Liquid Drum & Bass / Jungle (24/7)",
+      "url": "https://www.youtube.com/watch?v=JLk1PzXZ3MI",
+      "category": "cybersecurity",
+      "description": "Atmospheric 1990s jungle & liquid DnB for coding & deep work",
+      "era": "1990s Jungle/DnB"
+    },
+    {
+      "name": "Progressive Trance \u2014 Hypnotic (24/7)",
+      "url": "https://www.youtube.com/watch?v=0Sm23bgSUa4",
+      "category": "cybersecurity",
+      "description": "Deep melodic & hypnotic 2000s-style progressive trance",
+      "era": "2000s Trance"
+    },
+    {
+      "name": "Anjunadeep Radio \u2014 WFH Deep House (24/7)",
+      "url": "https://www.youtube.com/watch?v=AkZuqGvcLME",
+      "category": "both",
+      "description": "Anjunadeep deep house & progressive for work from home",
+      "era": "Modern Deep House"
+    },
+    {
+      "name": "The Grand Sound \u2014 Progressive Focus (24/7)",
+      "url": "https://www.youtube.com/watch?v=6Q7tdD5lJxg",
+      "category": "cybersecurity",
+      "description": "Relaxing progressive house tailored for deep focus",
+      "era": "Modern Deep House"
+    },
+    {
+      "name": "Minimal Techno & Melodic Deep (24/7)",
+      "url": "https://www.youtube.com/watch?v=UYOb37KRFqk",
+      "category": "cybersecurity",
+      "description": "Minimal techno & melodic house for late-night engineering",
+      "era": "Future / Cyber"
+    },
+    {
+      "name": "Tokyo Odaiba & Rainbow Bridge (24/7)",
+      "url": "https://www.youtube.com/watch?v=hlbh4P0Mz8M",
+      "category": "relaxation",
+      "description": "Live Tokyo Odaiba waterfront & Rainbow Bridge with lofi",
+      "era": "Modern (JST)"
+    },
+    {
+      "name": "Calm Acoustic Guitar & Piano (24/7)",
+      "url": "https://www.youtube.com/watch?v=VkF0FXMJmXk",
+      "category": "relaxation",
+      "description": "Gentle acoustic guitar & piano for stress relief",
+      "era": "Ambient / Timeless"
+    },
+    {
+      "name": "Snowy Cabin Retreat 4K \u2014 Fire & Snow (24/7)",
+      "url": "https://www.youtube.com/watch?v=6YAIEh1-A60",
+      "category": "relaxation",
+      "description": "4K cozy winter cabin with fireplace & falling snow",
+      "era": "Ambient / Timeless"
+    },
+    {
+      "name": "Northern Lights Cabin, Snow & Jazz (24/7)",
+      "url": "https://www.youtube.com/watch?v=GeL4XFgT4o8",
+      "category": "relaxation",
+      "description": "Aurora borealis cabin with snow & warm winter jazz",
+      "era": "1950s\u201360s Lounge"
     }
   ]
 }

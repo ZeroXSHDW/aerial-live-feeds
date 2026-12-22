@@ -178,10 +178,11 @@ def ensure_playlists(feeds: list[dict[str, str]], by_name: dict[str, str]) -> No
         for f in feeds
         if f["category"] in ("relaxation", "both") and f["name"] in by_name
     ]
+    era_prefixes = ("Medieval", "Classical", "1940s", "1950s", "1980s", "1990s", "2000s", "Modern (")
     era_ids = [
         by_name[f["name"]]
         for f in feeds
-        if f.get("era") and f["name"] in by_name
+        if f.get("era", "").startswith(era_prefixes) and f["name"] in by_name
     ]
     all_ids = [by_name[f["name"]] for f in feeds if f["name"] in by_name]
 
