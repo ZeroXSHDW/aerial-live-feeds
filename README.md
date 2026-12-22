@@ -6,7 +6,7 @@ Automatically adds live feeds to Aerial's **Live Feeds** source, lets Aerial res
 
 1. **`Cybersecurity & Focus (Live)`** — Global cyber threat map, dark hacker terminals, synthwave/cyberpunk dev radios, SpaceX Starbase, and ISS 4K Earth.
 2. **`Relaxation & 4K Nature (Live)`** — 4K Earth from the ISS (Sen & NASA), crackling 4K fireplace, Tokyo Bay 4K + jazz, coral reef aquarium, Himalayas, Seychelles ocean sunset, BBC Earth, Namibia desert wildlife cam, Venice Beach, and Big Bear eagle nest.
-3. **`All Live Feeds (24/7)`** — All 22 live streams in one 100%-live rotation.
+3. **`All Live Feeds (24/7)`** — All 30 live streams in one 100%-live rotation.
 
 ## Prerequisites
 
@@ -64,6 +64,14 @@ python3 sync_aerial_feeds.py --verify
 | Relaxation | Namibia Desert Wildlife Cam (24/7 Live) | https://www.youtube.com/watch?v=ydYDqZQpim8 |
 | Relaxation | Venice Beach Los Angeles Live Cam (24/7) | https://www.youtube.com/watch?v=EO_1LWqsCNE |
 | Relaxation | Big Bear Bald Eagle Nest Cam (24/7 Live) | https://www.youtube.com/watch?v=y-kJZZvi8Gg |
+| Cybersecurity | NeonSystem — Cyberpunk Synthwave (24/7) | https://www.youtube.com/watch?v=PpEJ-O_EvaQ |
+| Cybersecurity | Neoncore FM — Cyberpunk Coding (24/7) | https://www.youtube.com/watch?v=mQahxfypquE |
+| Cybersecurity | PURPLEMALL — Vaporwave Radio (24/7) | https://www.youtube.com/watch?v=ZFHPkxq3_Fc |
+| Both | 4K Space Ambient Cosmic Live (24/7) | https://www.youtube.com/watch?v=JKYmXKQ0fXw |
+| Relaxation | Forest Cabin Rain at Night — No Ads (24/7) | https://www.youtube.com/watch?v=3vXaJ3J1IDQ |
+| Relaxation | Forest Thunderstorm & Rain (24/7) | https://www.youtube.com/watch?v=lF2Y2DgeL6o |
+| Relaxation | Lake Zurich & Swiss Alps Webcam (24/7) | https://www.youtube.com/watch?v=H0ni4uGyzto |
+| Relaxation | Wildlife in the Forest — Live (24/7) | https://www.youtube.com/watch?v=F0GOOP82094 |
 
 ## License
 
